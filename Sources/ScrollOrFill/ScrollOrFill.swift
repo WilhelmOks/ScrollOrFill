@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct ScrollOrFill<Content: View>: View {
+public struct ScrollOrFill<Content: View>: View {
     var axes: Axis.Set = .vertical
     var showsIndicators: Bool = true
     var alignment: Alignment = .center
@@ -23,7 +23,7 @@ struct ScrollOrFill<Content: View>: View {
         }
     }
     
-    var body: some View {
+    public var body: some View {
         let scrollView = ScrollView(axes, showsIndicators: showsIndicators) {
             content
                 .measureSize { size in
