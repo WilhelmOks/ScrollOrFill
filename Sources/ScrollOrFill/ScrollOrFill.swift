@@ -1,15 +1,29 @@
 import SwiftUI
 
 public struct ScrollOrFill<Content: View>: View {
-    var axes: Axis.Set = .vertical
-    var showsIndicators: Bool = true
-    var alignment: Alignment = .center
-    var scrollDisabledIfFits: Bool = true
+    let axes: Axis.Set
+    let showsIndicators: Bool
+    let alignment: Alignment
+    let scrollDisabledIfFits: Bool
     
     @ViewBuilder let content: Content
     
     @State private var scrollViewSize: CGSize?
     @State private var contentSize: CGSize?
+    
+    public init(
+        axes: Axis.Set = .vertical,
+        showsIndicators: Bool = true,
+        alignment: Alignment = .center,
+        scrollDisabledIfFits: Bool = true,
+        @ViewBuilder content: () -> Content
+    ) {
+        self.axes = axes
+        self.showsIndicators = showsIndicators
+        self.alignment = alignment
+        self.scrollDisabledIfFits = scrollDisabledIfFits
+        self.content = content()
+    }
     
     private var scrollEnabled: Bool {
         if scrollDisabledIfFits {
